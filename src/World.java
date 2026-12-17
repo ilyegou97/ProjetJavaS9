@@ -58,13 +58,27 @@ public class World {
         return plusProche;
     }
 
+    public Aeroport findByCode(String code) {
+        for (Aeroport a : list) {
+            if (a.getIATA().equals(code)) {
+                return a;
+            }
+        }
+        return null;
+    }
+
     public static void main(String[] args) {
         World w = new World("./Data/airport-codes_no_comma.csv");
         System.out.println("Found " + w.getList().size() + " large airports.");
 
-        Aeroport paris = w.findNearestAirport(2.316, 48.866);
+        /*Aeroport paris = w.findNearestAirport(2.316, 48.866);
         double distance = w.distance(2.316, 48.866, paris.getLongitude(), paris.getLatitude());
         System.out.println(paris);
-        System.out.println(distance);
+        System.out.println(distance);*/
+
+        Aeroport dxb = w.findByCode("DXB");
+        double distanceDXB = w.distance(2.316, 48.866, dxb.getLongitude(), dxb.getLatitude());
+        System.out.println(dxb);
+        System.out.println(distanceDXB);
     }
 }
